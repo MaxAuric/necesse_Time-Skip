@@ -2,8 +2,10 @@
 title=Time Skip
 currenttime=Day <day> - <time>
 quicksection=Quick Skip
-workhour=Work Hour (Morning)
-nighthour=Nightfall (Bosses)
+workhour=Work Hour
+nighthour=Nightfall
+workhourtip=Skips to the start of the day (<time>), right when settlers wake up to work.
+nighthourtip=Skips to nightfall (<time>), ideal for fighting night bosses.
 manualsection=Manual Hour
 skiptohour=Skip to <hour>:00
 dayssection=Skip Days

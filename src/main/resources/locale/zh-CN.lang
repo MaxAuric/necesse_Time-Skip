@@ -2,8 +2,10 @@
 title=Time Skip
 currenttime=第 <day> 天 - <time>
 quicksection=快捷跳转
-workhour=工作时间（清晨）
-nighthour=入夜时间（夜间Boss）
+workhour=工作时间
+nighthour=入夜时间
+workhourtip=跳转至清晨（<time>），村民开始工作的时间。
+nighthourtip=跳转至入夜（<time>），适合召唤并击杀夜间Boss。
 manualsection=自定义时间
 skiptohour=跳转至 <hour>:00
 dayssection=跳过天数

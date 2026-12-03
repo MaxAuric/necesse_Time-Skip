@@ -2,8 +2,10 @@
 title=Time Skip
 currenttime=День <day> - <time>
 quicksection=Быстрый пропуск
-workhour=Рабочий час (Утро)
-nighthour=Наступление ночи (Боссы)
+workhour=Рабочий час
+nighthour=Начало ночи
+workhourtip=Перемотка к началу дня (<time>), когда поселенцы выходят на работу.
+nighthourtip=Перемотка к началу ночи (<time>) — идеально для ночных боссов.
 manualsection=Ручной выбор часа
 skiptohour=Перемотать до <hour>:00
 dayssection=Пропуск дней

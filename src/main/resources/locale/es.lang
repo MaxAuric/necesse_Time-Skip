@@ -2,8 +2,10 @@
 title=Time Skip
 currenttime=Día <day> - <time>
 quicksection=Opciones rápidas
-workhour=Hora de trabajo (Día)
-nighthour=Hora de noche (Jefes)
+workhour=Hora de trabajo
+nighthour=Hora de noche
+workhourtip=Salta al inicio del día (<time>), justo cuando los aldeanos empiezan a trabajar.
+nighthourtip=Salta al inicio de la noche (<time>), ideal para invocar y matar jefes nocturnos.
 manualsection=Hora manual
 skiptohour=Saltar a las <hour>:00
 dayssection=Saltar días
