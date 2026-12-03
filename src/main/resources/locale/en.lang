@@ -1,0 +1,18 @@
+[timeskip]
+title=Time Skip
+currenttime=Day <day> - <time>
+quicksection=Quick Skip
+workhour=Work Hour (Morning)
+nighthour=Nightfall (Bosses)
+manualsection=Manual Hour
+skiptohour=Skip to <hour>:00
+dayssection=Skip Days
+skipdays=Skip <days> Day(s)
+freesleep=Free Sleep (Vanilla x20)
+statusskipping=Skipping time...
+msgstarted=<player> is skipping time to <target>.
+msgstarteddays=<player> is skipping <days> day(s).
+msgstartedfree=<player> started free sleep.
+msgalreadyactive=A time skip is already in progress (<player>).
+msgprevented=Cannot skip time right now (raid or event active).
+msginterrupted=Time skip was interrupted by a raid or world event!

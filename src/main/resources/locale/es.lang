@@ -1,0 +1,18 @@
+[timeskip]
+title=Time Skip
+currenttime=Día <day> - <time>
+quicksection=Opciones rápidas
+workhour=Hora de trabajo (Día)
+nighthour=Hora de noche (Jefes)
+manualsection=Hora manual
+skiptohour=Saltar a las <hour>:00
+dayssection=Saltar días
+skipdays=Saltar <days> día(s)
+freesleep=Modo libre (Nativo x20)
+statusskipping=Adelantando tiempo...
+msgstarted=<player> está adelantando el tiempo hasta <target>.
+msgstarteddays=<player> está saltando <days> día(s).
+msgstartedfree=<player> activó el sueño libre.
+msgalreadyactive=Ya hay un salto de tiempo en curso (<player>).
+msgprevented=No se puede saltar el tiempo ahora (raid o evento activo).
+msginterrupted=¡El salto de tiempo se detuvo por un raid o evento!

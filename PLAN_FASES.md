@@ -5,15 +5,15 @@ Checklist vivo de desarrollo por fases. Al completar cada fase se compila, se pr
 ---
 
 ## Fase 1 — Proyecto base Gradle en Necesse `1.4.0` + Base multi-idioma
-- [ ] Crear estructura Gradle (`gradlew`, `settings.gradle`, `build.gradle`) en `Time-Skip/` apuntando a Necesse `1.4.0`.
-- [ ] Configurar metadatos del mod (`maxauric.timeskip`, `Time Skip`, autor `MaxAuric`, `clientside = false`).
-- [ ] Crear clase principal `@ModEntry` (`TimeSkipMod`) con log de arranque.
-- [ ] Crear estructura base de archivos de localización en `src/main/resources/locale/`:
-  - [ ] `en.lang` (Inglés — base/fallback)
-  - [ ] `es.lang` (Español)
-  - [ ] `ru.lang` (Ruso)
-  - [ ] `zh-cn.lang` (Chino Simplificado)
-- [ ] Verificar compilación exitosa con `.\gradlew.bat buildModJar`.
+- [x] Crear estructura Gradle (`gradlew`, `settings.gradle`, `build.gradle`) en `Time-Skip/` apuntando a Necesse `1.4.0`.
+- [x] Configurar metadatos del mod (`maxauric.timeskip`, `Time Skip`, autor `MaxAuric`, `clientside = false`) y preparar `src/main/resources/preview.png`.
+- [x] Crear clase principal `@ModEntry` (`TimeSkipMod`) con log de arranque.
+- [x] Crear estructura base de archivos de localización en `src/main/resources/locale/`:
+  - [x] `en.lang` (Inglés — base/fallback)
+  - [x] `es.lang` (Español)
+  - [x] `ru.lang` (Ruso)
+  - [x] `zh-CN.lang` (Chino Simplificado)
+- [x] Verificar compilación exitosa con `.\gradlew.bat buildModJar`.
 - [ ] **Prueba in-game:** Abrir Necesse con Steam abierto y confirmar que **Time Skip** aparece activo en el menú **Mods** sin errores.
 
 ---

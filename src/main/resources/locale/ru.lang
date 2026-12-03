@@ -1,0 +1,18 @@
+[timeskip]
+title=Time Skip
+currenttime=День <day> - <time>
+quicksection=Быстрый пропуск
+workhour=Рабочий час (Утро)
+nighthour=Наступление ночи (Боссы)
+manualsection=Ручной выбор часа
+skiptohour=Перемотать до <hour>:00
+dayssection=Пропуск дней
+skipdays=Пропустить <days> дн.
+freesleep=Свободный сон (Обычный x20)
+statusskipping=Перемотка времени...
+msgstarted=<player> перематывает время до <target>.
+msgstarteddays=<player> пропускает <days> дн.
+msgstartedfree=<player> начал обычный сон.
+msgalreadyactive=Перемотка времени уже активна (<player>).
+msgprevented=Сейчас нельзя пропустить время (активен рейд или событие).
+msginterrupted=Перемотка времени прервана рейдом или событием!

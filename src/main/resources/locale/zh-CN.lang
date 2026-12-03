@@ -1,0 +1,18 @@
+[timeskip]
+title=Time Skip
+currenttime=第 <day> 天 - <time>
+quicksection=快捷跳转
+workhour=工作时间（清晨）
+nighthour=入夜时间（夜间Boss）
+manualsection=自定义时间
+skiptohour=跳转至 <hour>:00
+dayssection=跳过天数
+skipdays=跳过 <days> 天
+freesleep=自由睡眠（原版 x20）
+statusskipping=正在快进时间...
+msgstarted=<player> 正在将时间快进至 <target>。
+msgstarteddays=<player> 正在跳过 <days> 天。
+msgstartedfree=<player> 开启了原版自由睡眠。
+msgalreadyactive=已有时间快进正在进行中（<player>）。
+msgprevented=当前无法跳过时间（正在发生袭击或事件）。
+msginterrupted=时间跳过因袭击或世界事件而中断！
