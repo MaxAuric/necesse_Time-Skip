@@ -1,15 +1,15 @@
 package timeskip;
 
-import necesse.engine.commands.CommandsManager;
 import necesse.engine.modLoader.annotations.ModEntry;
-import timeskip.commands.TimeSkipTestCommand;
+import necesse.engine.registries.PacketRegistry;
+import timeskip.packets.PacketRequestTimeSkip;
 
 @ModEntry
 public class TimeSkipMod {
 
     public void init() {
         System.out.println("[Time Skip] Mod initialized for Necesse 1.4.0!");
-        CommandsManager.registerServerCommand(new TimeSkipTestCommand());
+        PacketRegistry.registerPacket(PacketRequestTimeSkip.class);
     }
 
     public void initResources() {

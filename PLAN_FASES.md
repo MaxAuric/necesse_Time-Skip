@@ -30,19 +30,19 @@ Checklist vivo de desarrollo por fases. Al completar cada fase se compila, se pr
   - [x] Avance ultra-rápido por ticks (~1.0 s por salto / ~0.6 s por día) sincronizado con `PacketChangeWorldTime`.
   - [x] **Modo libre** reutilizando la aceleración nativa (`x20`) hasta que el jugador se levante.
   - [x] Cancelación limpia si el jugador se levanta, recibe daño, se desconecta o si un raid/evento activa `isSleepPrevented()`.
-- [ ] **Prueba in-game:** Probar desde cama que el reloj se mantiene en `1x` al acostarse y validar el motor de saltos y cancelaciones con `/timeskip`.
+- [x] **Prueba in-game:** Probar desde cama que el reloj se mantiene en `1x` al acostarse y validar el motor de saltos y cancelaciones con `/timeskip`.
 
 ---
 
 ## Fase 3 — Interfaz nativa en la cama (4 modos)
-- [ ] Integrar el panel compacto nativo dentro/encima de la interfaz de sueño (`BedContainerForm`) mostrando:
-  - [ ] Reloj actual del mundo (`Día X - HH:MM`) actualizado en vivo.
-  - [ ] **Botones rápidos:** *Hora de trabajo* y *Hora de noche*.
-  - [ ] **Selector manual:** elegir hora exacta (`00:00`–`23:00`) + botón *Saltar a hora*.
-  - [ ] **Selector de días:** elegir `1` a `7` días + botón *Saltar días*.
-  - [ ] **Botón Modo libre (Nativo `x20`)** y respeto total del botón/tecla nativa para levantarse.
-- [ ] Registrar paquetes cliente → servidor para enviar la elección del jugador y despertar automáticamente al completar el objetivo.
-- [ ] **Prueba in-game:** Probar los 4 modos (Rápidas, Manual, Saltar días con cultivos, Modo libre), verificar crecimiento de cultivos, cancelación al levantarse y comportamiento ante un raid.
+- [x] Integrar el panel compacto nativo dentro de la interfaz de sueño (`SleepContainerForm`) mostrando:
+  - [x] Reloj actual del mundo (`Día X - HH:MM`) actualizado en vivo.
+  - [x] **Botones rápidos:** *Hora de trabajo* y *Hora de noche*.
+  - [x] **Selector manual:** elegir hora exacta (`00:00`–`23:00`) con `[-]` / `[+]` + botón *Saltar a las HH:00*.
+  - [x] **Selector de días:** elegir `1` a `7` días con `[-]` / `[+]` + botón *Saltar N día(s)*.
+  - [x] **Botón Modo libre (Nativo `x20`)** y respeto total del botón/tecla nativa para levantarse.
+- [x] Registrar paquete cliente → servidor (`PacketRequestTimeSkip`) para enviar la elección del jugador y despertar automáticamente al completar el objetivo.
+- [ ] **Prueba in-game:** Probar los 4 modos desde la interfaz visual de la cama, revisar posición/diseño del panel, crecimiento de cultivos y cancelación al levantarse.
 
 ---
 
