@@ -3,69 +3,72 @@
 - **Nombre del mod:** Time Skip
 - **Autor:** MaxAuric
 - **Versión objetivo del juego:** Necesse `1.4.0`
-- **Estado:** Refinamiento de diseño (previo a programación)
+- **Estado:** Fase 0 — Refinamiento de diseño (previo a programación)
 
 ---
 
 ## 1. Concepto
 
-**Time Skip** es un mod ligero y 100% nativo para **Necesse 1.4.0** que permite al jugador **definir exactamente a qué hora despertar** (o adelantar el reloj del mundo) al acostarse en una cama, en lugar de depender únicamente del comportamiento fijo de sueño del juego base.
+**Time Skip** mejora el sistema nativo de sueño en las camas de **Necesse 1.4.0**, reutilizando 100% los recursos, restricciones y mecánicas base del juego (sin sprites externos).
+
+En el juego base, cuando todos los jugadores están en la cama (o el jugador único en solitario), el tiempo comienza a avanzar automáticamente de forma rápida (`x20`). **Time Skip** transforma esa experiencia para darle control real y útil al jugador:
 
 ### Pilares del diseño
-- **Estética 100% nativa:** Reutiliza las camas, la interfaz y el reloj interno de Necesse (sin sprites externos).
-- **Control flexible del horario:** Al interactuar con una cama (o mientras estás acostado), el jugador puede elegir a qué momento del día/noche despertar (por ejemplo: **Amanecer**, **Mediodía**, **Atardecer**, **Medianoche**, o una hora específica).
-- **Soporte para dormir a cualquier hora:** Permitir usar la cama tanto de día como de noche para saltar hasta el horario deseado (ideal para farmear jefes/eventos nocturnos o saltar noches largas).
-- **Multi-idioma desde el inicio (opcional a confirmar):** Aprovechar el sistema nativo `locale/` (`es.lang`, `en.lang`) desde el comienzo para facilitar su publicación internacional en Steam Workshop.
+- **1 solo jugador requerido (también en multijugador):** Basta con que un único jugador se acueste en una cama para poder avanzar el tiempo, sin obligar a que todos los jugadores conectados estén acostados a la vez.
+- **Espera de decisión al acostarse:** Al entrar en la cama, el avance acelerado no arranca solo; el tiempo queda detenido/en espera hasta que el jugador elija qué hacer.
+- **3 modos de uso dentro de la cama:**
+  1. **Opciones rápidas (enfocadas en utilidad real del juego):**
+     - **Hora de trabajo (Inicio del día):** momento en que los aldeanos (settlers) se despiertan a trabajar y desaparecen los enemigos nocturnos de superficie.
+     - **Hora de noche (Inicio de la noche):** momento en que comienza la noche, los aldeanos van a dormir y se pueden invocar jefes/eventos nocturnos.
+     - *(Investigación de mecánicas de Necesse: no existen otras franjas horarias con mecánicas exclusivas aparte del inicio del día y el inicio de la noche; además, se calcularán dinámicamente desde `WorldEntity` para respetar mundos con duración de día/noche personalizada).*
+  2. **Opción manual:** el jugador define una hora exacta a la que quiere despertar; el tiempo avanza acelerado (`x20`) y se frena/despierta automáticamente al llegar a esa hora.
+  3. **Modo libre (nativo del juego):** activa el comportamiento por defecto de Necesse (el tiempo avanza acelerado continuamente hasta que el jugador decida levantarse).
+- **Restricciones nativas:** Se respetan exactamente las restricciones nativas de las camas de Necesse (por ejemplo, uso válido de cama en interiores y bloqueo nativo `preventSleep()` cuando corresponda).
+- **Interrupción manual nativa:** Si el jugador decide cancelar y levantarse antes de tiempo (o recibe daño), se usa la cancelación nativa del juego sin fricción.
 
-### Preguntas abiertas para refinar antes de programar
-1. **¿Cómo prefieres elegir la hora?**
-   - **Opción A:** Botones rápidos predefinidos (*Amanecer 06:00*, *Mediodía 12:00*, *Atardecer 18:00*, *Medianoche 00:00*).
-   - **Opción B:** Un deslizador (*slider*) o selector numérico de hora exacta (`00:00` a `23:00`).
-   - **Opción C:** Ambos (botones rápidos + ajuste fino de hora).
-2. **¿Cómo debe pasar el tiempo al confirmar?**
-   - **Acelerado rápido** (como el sueño nativo de Necesse pero frenando automáticamente justo a la hora elegida, para que el mundo/cultivos/aldeanos avancen natural y visualmente).
-   - **Salto instantáneo** (el reloj salta directamente a la hora elegida).
-3. **¿Qué pasa en Multijugador?**
-   - ¿Requiere que **todos los jugadores** estén acostados (como en Necesse vanilla), o permite configurar un porcentaje / votación / permiso de host?
-4. **¿Restricciones durante el salto?**
-   - ¿Bloquear el salto si hay un **jefe vivo** o un **raid/asalto** activo en el asentamiento?
-   - ¿Bloquearlo dentro de **Incursiones** o **cuevas**?
+### Puntos por confirmar antes de cerrar Fase 0
+1. **Al entrar a la cama (antes de elegir opción):** ¿Preferimos que el tiempo del mundo quede **congelado (`0x`)** o que simplemente **siga a velocidad normal (`1x`) sin acelerarse** hasta que el jugador pulse una opción? *(Ver sección 3: impacto en cultivos y otros jugadores en multijugador).*
+2. **Idiomas en la `v1.0`:** ¿Preparamos el mod desde el inicio con archivos `.lang` para **Español, Inglés, Ruso y Chino Simplificado**?
 
 ---
 
 ## 2. Funcionamiento
 
-Flujo base propuesto (sujeto a refinamiento según las respuestas anteriores):
+Flujo completo al usar una cama:
 
-1. **Interacción con la cama:**
-   - El jugador se acuesta en cualquier cama nativa de Necesse.
-2. **Selección de horario:**
-   - Aparece un panel compacto y limpio sobre la pantalla de sueño mostrando la **hora actual del mundo** y las opciones de horario objetivo para despertar.
-3. **Avance del reloj:**
-   - Al elegir una hora objetivo (siempre hacia adelante en el tiempo, pasando al día siguiente si la hora elegida ya pasó hoy), el servidor acelera/adelanta el reloj del mundo (`WorldEntity`) hasta alcanzar esa hora exacta.
-4. **Despertar automático:**
-   - Al llegar a la hora elegida, el reloj vuelve a velocidad normal, el jugador despierta automáticamente y el tiempo continúa su curso habitual.
+1. **Jugador entra en la cama:**
+   - Se aplican las validaciones nativas de la cama en Necesse.
+   - Aunque haya otros jugadores conectados en multijugador, **no se exige** que ellos se acuesten.
+   - El avance acelerado (`x20`) **no comienza todavía**; aparece un panel compacto nativo con la hora actual del mundo y las 3 opciones.
+2. **Jugador elige una de las 3 opciones:**
+   - **Rápida — Hora de trabajo:** calcula el próximo inicio del día (`MORNING` / fin de noche) según la configuración de duración de día/noche del mundo y acelera el tiempo hasta llegar ahí.
+   - **Rápida — Hora de noche:** calcula el próximo inicio de la noche (`NIGHT`) y acelera el tiempo hasta llegar ahí.
+   - **Manual:** el jugador elige una hora objetivo (`00:00` – `23:59`); el reloj acelera siempre hacia adelante (pasando al día siguiente si la hora ya pasó hoy) y se detiene al alcanzarla.
+   - **Libre (Por defecto):** activa el sueño acelerado nativo de Necesse sin hora límite hasta que el jugador se levante manualmente.
+3. **Finalización o cancelación:**
+   - En las opciones **Rápida** y **Manual**, al llegar exactamente a la hora objetivo el servidor detiene el acelerado y el jugador despierta automáticamente (o el tiempo vuelve a velocidad normal).
+   - En cualquier momento, si el jugador se levanta usando el control nativo del juego, el salto se cancela de inmediato y el tiempo vuelve a su velocidad normal (`1x`).
 
 ---
 
 ## 3. Posibles errores y casos borde (Edge Cases)
 
-Puntos críticos a resolver antes de escribir código:
-
+- **Frenar/detener el tiempo de golpe al entrar en la cama (¡muy importante!):**
+  - El reloj del mundo (`worldTime`) en Necesse está ligado al **crecimiento de cultivos**, rutinas de **aldeanos (settlers)**, estaciones de trabajo y ciclo de luz.
+  - **Riesgo si se congela a `0x`:** Si se frena `worldTime` a cero mientras el jugador está en el menú de la cama, en **multijugador** los cultivos, hornos o el ciclo día/noche del resto de jugadores quedarían congelados (y un jugador podría abusar quedándose en la cama para congelar el día indefinidamente). Además, congelar y reanudar `worldTime` bruscamente puede causar pequeños saltos visuales de iluminación si no se sincroniza con `PacketChangeWorldTime`.
+  - **Alternativa segura a evaluar:** Mantener el reloj a **velocidad normal (`1x`)** mientras el menú está abierto (simplemente bloqueando el acelerado `x20` hasta que el jugador elija), o bien limitar la pausa total (`0x`) solo a partidas de **un jugador**.
+- **Sobrepasar la hora objetivo a velocidad `x20`:**
+  - Como el sueño nativo acelera el tiempo a `x20`, en un solo tick el reloj puede avanzar varios minutos de juego y "pasarse" de la hora exacta si se compara con igualdad estricta (`==`).
+  - *Prevención:* Comparar por **cruce de objetivo** (`currentWorldTime >= targetWorldTime`) y ajustar/frenar exactamente en el tick en que se alcanza o supera el objetivo.
 - **Cambio de día (cruzar medianoche `23:59 → 00:00`):**
-  - Si son las `20:00` y el jugador elige despertar a las `06:00` (Amanecer), el mod debe calcular correctamente el salto hacia el **día siguiente** y nunca retroceder el reloj (retroceder `worldTime` puede romper temporizadores de buffs, cultivos, settlers o eventos).
-- **Eventos activos (Jefes, Raids / Asaltos, Incursiones):**
-  - Adelantar el tiempo mientras hay un raid o jefe activo podría cancelar o desincronizar el evento. Conviene validar si hay un raid/jefe cerca o si el jugador está en una incursión.
-- **Multijugador y sincronización del reloj:**
-  - El avance del tiempo debe ser **100% autoritativo en el servidor** (`level.isServer()`) y sincronizado a todos los clientes mediante el paquete nativo de tiempo de Necesse (`PacketWorldData` / `WorldEntity`) para evitar desincronización de luz día/noche.
-  - Si hay varios jugadores conectados, evitar que un solo jugador salte el tiempo mientras otro está peleando con un jefe (salvo que la configuración del servidor lo permita).
-- **Interrupción manual (levantarse antes de tiempo):**
-  - Si el jugador se mueve o cierra la cama antes de llegar a la hora objetivo (en modo acelerado), el salto debe cancelarse limpiamente y restaurar la velocidad normal del tiempo.
-- **Estado del jugador (hambre / buffs / daño):**
-  - Si un enemigo ataca al jugador mientras duerme, debe despertarse y cancelar el salto de tiempo inmediatamente.
-  - Verificar cómo afecta el avance acelerado a la barra de hambre, cultivos y ciclos de trabajo de los aldeanos (settlers).
-- **Camas en cuevas o dimensiones sin ciclo día/noche visible:**
-  - En cuevas el reloj global del mundo sigue avanzando igual; asegurarse de que el tooltip/UI muestre claramente la hora actual y que no haya errores visuales.
+  - Calcular siempre el objetivo en **tiempo absoluto hacia adelante** (`targetWorldTime > currentWorldTime`), pasando al día siguiente si esa hora ya ocurrió hoy. **Nunca retroceder `worldTime`**, ya que rompería cultivos, buffs y temporizadores de aldeanos.
+- **Mundos con duración de día/noche personalizada:**
+  - Necesse permite configurar la duración del día y la noche (50% a 500%+) al crear el mundo. Las opciones rápidas (**Hora de trabajo** y **Hora de noche**) deben calcularse usando los métodos nativos de `WorldEntity` (`getDayDuration()`, `getNightDuration()`, `getDayTimeMax()`, `isNight()`) y no horas fijas rígidas.
+- **Multijugador (1 jugador activando el salto mientras otros juegan):**
+  - Asegurar que el servidor sincronice suavemente el estado de sueño (`keepSleeping()` / `PacketChangeWorldTime`) a todos los clientes y que, si el jugador que inició el salto se levanta o recibe daño, el acelerado se detenga inmediatamente para todo el servidor.
+  - Si dos jugadores están en camas distintas y eligen horarios distintos, definir regla clara (ej. prevalece la última elección o la más cercana).
+- **Cancelación por daño o desconexión:**
+  - Si el jugador recibe daño en la cama o se desconecta del servidor mientras un salto está activo, limpiar el objetivo activo y restaurar la velocidad normal (`1x`) para que el servidor no se quede atrapado en `x20`.
 
 ---
 
@@ -73,11 +76,11 @@ Puntos críticos a resolver antes de escribir código:
 
 Para mantener el mod ligero, compatible con Necesse `1.4.0` y sin sprites externos:
 
-- **Sistema nativo de camas y sueño:**
-  - `BedObject`, `BedObjectEntity` y el flujo nativo de acostarse/dormir (`SleepUpdate` / `PacketPlayerSleep` / `BedContainer`).
-- **Reloj del mundo (`WorldEntity`):**
-  - Métodos nativos de tiempo de `WorldEntity` (`getDayTimeReadable()`, `getDayTimeHour()`, `getDayTimeMinute()`, `getDay()`, `getDayTimeMax()`, avance/velocidad de sueño nativo).
-- **Interfaz nativa (`Form` / `FormTextButton` / `FormSlider`):**
-  - Componentes nativos de UI de Necesse para mostrar el selector de horario integrado limpiamente con el estilo visual del juego.
+- **Camas y flujo nativo de sueño:**
+  - Restricciones nativas de camas (`BedObject`, `BedObjectEntity`, `BedContainer`, `preventSleep()`), animación de acostarse y cancelación nativa al levantarse o recibir daño.
+- **Reloj y aceleración nativa (`WorldEntity`):**
+  - `WorldEntity.sleepingModifier` (`20f`), `keepSleeping()`, `isSleeping()`, `getWorldTime()`, `getDayTimeReadable()`, `getDayTimeHour()`, `getDayTimeMinute()`, `hourToDayTime(float)`, `getTimeOfDay()` (`MORNING`, `NIGHT`), `isNight()`, `getDayDuration()`, `getNightDuration()` y `PacketChangeWorldTime`.
+- **Interfaz nativa (`Form`, `FormTextButton`, `FormSlider`, `FormLabel`):**
+  - Panel compacto sobre la pantalla de sueño con el mismo estilo visual de Necesse.
 - **Localización nativa (`Localization` / `LocalMessage`):**
-  - Archivos `.lang` en `src/main/resources/locale/` para soportar múltiples idiomas desde el primer día.
+  - Archivos `.lang` en `src/main/resources/locale/` (`es.lang`, `en.lang`, `ru.lang`, `zh-cn.lang`).
