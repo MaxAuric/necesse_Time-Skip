@@ -14,23 +14,23 @@ Checklist vivo de desarrollo por fases. Al completar cada fase se compila, se pr
   - [x] `ru.lang` (Ruso)
   - [x] `zh-CN.lang` (Chino Simplificado)
 - [x] Verificar compilación exitosa con `.\gradlew.bat buildModJar`.
-- [ ] **Prueba in-game:** Abrir Necesse con Steam abierto y confirmar que **Time Skip** aparece activo en el menú **Mods** sin errores.
+- [x] **Prueba in-game:** Abrir Necesse con Steam abierto y confirmar que **Time Skip** aparece activo en el menú **Mods** sin errores.
 
 ---
 
 ## Fase 2 — Motor de salto temporal + Control nativo de cama (1 jugador)
-- [ ] Inspeccionar `BedObject`, `BedObjectEntity`, `BedContainer`, `BedContainerForm` y `WorldEntity` en `Necesse.jar` (`1.4.0`).
-- [ ] Modificar el comportamiento nativo de la cama para:
-  - [ ] Permitir que **1 solo jugador** active el salto (incluso en multijugador).
-  - [ ] Mantener el tiempo a **velocidad normal (`1x`)** al acostarse mientras el jugador decide qué opción elegir.
-  - [ ] Respetar todas las restricciones nativas de cama y `worldEntity.isSleepPrevented()`.
-- [ ] Implementar el gestor de salto temporal en servidor (`TimeSkipManager`):
-  - [ ] Cálculo dinámico de **Hora de trabajo** (próximo inicio del día) y **Hora de noche** (próximo inicio de la noche) respetando duraciones personalizadas de día/noche.
-  - [ ] Cálculo seguro hacia adelante para **Hora manual** (`00:00`–`23:59`, cruzando medianoche si hace falta) y **Saltar días** (`1` a `7` días).
-  - [ ] Avance ultra-rápido por ticks (~0.8–1.5 s) sincronizado con `PacketChangeWorldTime`.
-  - [ ] **Modo libre** reutilizando la aceleración nativa (`x20`) hasta que el jugador se levante.
-  - [ ] Cancelación limpia si el jugador se levanta, recibe daño, se desconecta o si un raid/evento activa `isSleepPrevented()`.
-- [ ] **Prueba in-game:** Probar desde cama que el reloj se mantiene en `1x` al acostarse y validar el motor de saltos y cancelaciones.
+- [x] Inspeccionar `BedObject`, `BedObjectEntity`, `BedContainer`, `SleepContainerForm` y `WorldEntity` en `Necesse.jar` (`1.4.0`).
+- [x] Modificar el comportamiento nativo de la cama para:
+  - [x] Permitir que **1 solo jugador** active el salto (incluso en multijugador).
+  - [x] Mantener el tiempo a **velocidad normal (`1x`)** al acostarse mientras el jugador decide qué opción elegir.
+  - [x] Respetar todas las restricciones nativas de cama y `worldEntity.isSleepPrevented()`.
+- [x] Implementar el gestor de salto temporal en servidor (`TimeSkipManager`):
+  - [x] Cálculo dinámico de **Hora de trabajo** (próximo inicio del día) y **Hora de noche** (próximo inicio de la noche) respetando duraciones personalizadas de día/noche.
+  - [x] Cálculo seguro hacia adelante para **Hora manual** (`00:00`–`23:59`, cruzando medianoche si hace falta) y **Saltar días** (`1` a `7` días).
+  - [x] Avance ultra-rápido por ticks (~1.0 s por salto / ~0.6 s por día) sincronizado con `PacketChangeWorldTime`.
+  - [x] **Modo libre** reutilizando la aceleración nativa (`x20`) hasta que el jugador se levante.
+  - [x] Cancelación limpia si el jugador se levanta, recibe daño, se desconecta o si un raid/evento activa `isSleepPrevented()`.
+- [ ] **Prueba in-game:** Probar desde cama que el reloj se mantiene en `1x` al acostarse y validar el motor de saltos y cancelaciones con `/timeskip`.
 
 ---
 
