@@ -196,8 +196,12 @@ public class TimeSkipManager {
         if (active.remainingMs <= 0L) {
             ACTIVE_SKIPS.remove(server);
             server.network.sendToAllClients(new PacketChangeWorldTime(server));
-            // Wake initiator cleanly now that target time has been reached
-            initiator.closeContainer(true);
+            // Wake all players currently lying in beds now that target time has been reached
+            server.streamClients().forEach(c -> {
+                if (c != null && c.getContainer() instanceof BedContainer) {
+                    c.closeContainer(true);
+                }
+            });
         }
     }
 

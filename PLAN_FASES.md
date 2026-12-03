@@ -42,15 +42,15 @@ Checklist vivo de desarrollo por fases. Al completar cada fase se compila, se pr
   - [x] **Selector de días:** elegir `1` a `7` días con `[-]` / `[+]` + botón *Saltar N día(s)*.
   - [x] **Botón Modo libre (Nativo `x20`)** y respeto total del botón/tecla nativa para levantarse.
 - [x] Registrar paquete cliente → servidor (`PacketRequestTimeSkip`) para enviar la elección del jugador y despertar automáticamente al completar el objetivo.
-- [ ] **Prueba in-game:** Probar los 4 modos desde la interfaz visual de la cama, revisar posición/diseño del panel, crecimiento de cultivos y cancelación al levantarse.
+- [x] **Prueba in-game:** Probar los 4 modos desde la interfaz visual de la cama, revisar posición/diseño del panel, crecimiento de cultivos y cancelación al levantarse.
 
 ---
 
 ## Fase 4 — Multijugador y Validación de los 4 idiomas
-- [ ] Implementar bloqueo atómico en servidor cuando varios jugadores se acuestan a la vez (evitar saltos simultáneos o conflictos de horario).
-- [ ] Avisos localizados en chat indicando qué jugador inició el salto y hasta qué hora/día (y aviso si un raid interrumpe el salto).
-- [ ] Propiedad de cancelación (que otro jugador se levante de otra cama no cancela el salto del iniciador).
-- [ ] Revisar y pulir todas las cadenas en `en.lang`, `es.lang`, `ru.lang` y `zh-cn.lang`.
+- [x] Implementar bloqueo atómico en servidor cuando varios jugadores se acuestan a la vez (evitar saltos simultáneos o conflictos de horario).
+- [x] Avisos localizados en chat indicando qué jugador inició el salto y hasta qué hora/día (y aviso si un raid interrumpe el salto).
+- [x] Propiedad de cancelación (que otro jugador se levante de otra cama no cancela el salto del iniciador) y despertar sincronizado de jugadores en cama al terminar un salto.
+- [x] Revisar y pulir todas las cadenas en `en.lang`, `es.lang`, `ru.lang` y `zh-CN.lang` + uniformidad visual de botones (`ButtonColor.BASE`).
 - [ ] **Prueba in-game y multijugador:** Probar con 2 jugadores en LAN (`Auth 1` + `Auth 2`) acostándose a la vez, conflictos de horario, cancelación por dueño y cambio de idioma entre ES / EN / RU / ZH-CN.
 
 ---

@@ -62,7 +62,7 @@ public class TimeSkipBedPanel extends FormComponentList {
                 0,
                 halfWidth,
                 FormInputSize.SIZE_24,
-                ButtonColor.GREEN
+                ButtonColor.BASE
         ));
         this.workBtn.onClicked(e -> sendRequest(TimeSkipMode.WORK_HOUR, 0));
 
