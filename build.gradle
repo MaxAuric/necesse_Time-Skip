@@ -5,7 +5,7 @@ plugins {
 // Mod metadata
 project.ext.modID = "maxauric.timeskip"
 project.ext.modName = "Time Skip"
-project.ext.modVersion = "0.1"
+project.ext.modVersion = "1.0"
 project.ext.gameVersion = "1.4.0"
 project.ext.modDescription = "Flexible bed time skip for Necesse. Skip to work hour, nightfall, exact hour, multiple days, or vanilla free sleep with a single player."
 project.ext.author = "MaxAuric"
@@ -113,18 +113,6 @@ tasks.register('runDevClient', JavaExec) {
     getMainClass().set("StartSteamClient")
     jvmArgs "-Xms512m", "-Xmx4G", "-XX:+UnlockExperimentalVMOptions", "-XX:+UseG1GC", "-XX:G1NewSizePercent=20", "-XX:G1ReservePercent=20", "-XX:MaxGCPauseMillis=50", "-XX:G1HeapRegionSize=32M"
     args "-dev 1", "-mod \"${buildLocation}\""
-}
-
-tasks.register('runDevClient2', JavaExec) {
-    group "necesse"
-    description "Run second dev client (Auth 2) for local LAN multiplayer testing"
-    dependsOn "buildModJar", "createAppID"
-
-    classpath = files(gameDirectory + "/Necesse.jar")
-
-    getMainClass().set("StartSteamClient")
-    jvmArgs "-Xms512m", "-Xmx2G", "-XX:+UnlockExperimentalVMOptions", "-XX:+UseG1GC", "-XX:G1NewSizePercent=20", "-XX:G1ReservePercent=20", "-XX:MaxGCPauseMillis=50", "-XX:G1HeapRegionSize=32M"
-    args "-dev 2", "-mod \"${buildLocation}\""
 }
 
 tasks.register('runServer', JavaExec) {

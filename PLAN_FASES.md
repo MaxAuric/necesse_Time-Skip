@@ -51,12 +51,12 @@ Checklist vivo de desarrollo por fases. Al completar cada fase se compila, se pr
 - [x] Avisos localizados en chat indicando qué jugador inició el salto y hasta qué hora/día (y aviso si un raid interrumpe el salto).
 - [x] Propiedad de cancelación (que otro jugador se levante de otra cama no cancela el salto del iniciador) y despertar sincronizado de jugadores en cama al terminar un salto.
 - [x] Revisar y pulir todas las cadenas en `en.lang`, `es.lang`, `ru.lang` y `zh-CN.lang` + uniformidad visual de botones (`ButtonColor.BASE`).
-- [ ] **Prueba in-game y multijugador:** Probar con 2 jugadores en LAN (`Auth 1` + `Auth 2`) acostándose a la vez, conflictos de horario, cancelación por dueño y cambio de idioma entre ES / EN / RU / ZH-CN.
+- [x] **Prueba in-game y multijugador:** Probar con 2 jugadores en LAN (`Auth 1` + `Auth 2`) acostándose a la vez, conflictos de horario, cancelación por dueño y cambio de idioma entre ES / EN / RU / ZH-CN.
 
 ---
 
 ## Fase 5 — Empaquetado `v1.0` y Publicación
-- [ ] Añadir portada `src/main/resources/preview.png` (`512x512`, `< 1 MB`).
-- [ ] Actualizar versión a `1.0` en `build.gradle` y pulir `README.md`.
-- [ ] Compilar `TimeSkip-1.4.0-1.0.jar`, crear tag `v1.0` y publicar Release en GitHub.
-- [ ] Subir a **Steam Workshop** vía `.\gradlew.bat runClient` con descripción en BBCode multi-idioma.
+- [x] Añadir portada `src/main/resources/preview.png` (`512x512`, `< 1 MB`).
+- [x] Actualizar versión a `1.0` en `build.gradle`, retirar `runDevClient2` y pulir `README.md`.
+- [x] Compilar `TimeSkip-1.4.0-1.0.jar`, crear tag `v1.0` en GitHub y preparar descripción en BBCode multi-idioma.
+- [ ] Subir a **Steam Workshop** vía `.\gradlew.bat runClient` y publicar el Release en GitHub adjuntando el `.jar`.
